@@ -1,0 +1,18 @@
+package com.roots.app.data
+
+import kotlinx.serialization.json.Json
+import okhttp3.MediaType.Companion.toMediaType
+import retrofit2.Retrofit
+import retrofit2.converter.kotlinx.serialization.asConverterFactory
+
+object Api {
+    private val json = Json { ignoreUnknownKeys = true }
+
+    val roots: RootsApi by lazy {
+        Retrofit.Builder()
+            .baseUrl("http://127.0.0.1:3000/")
+            .addConverterFactory(json.asConverterFactory("application/json".toMediaType()))
+            .build()
+            .create(RootsApi::class.java)
+    }
+}

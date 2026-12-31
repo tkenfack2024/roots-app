@@ -1,0 +1,35 @@
+[versions]
+agp = "8.7.3"
+kotlin = "2.1.0"
+composeBom = "2024.12.01"
+retrofit = "2.11.0"
+serialization = "1.7.3"
+coroutines = "1.9.0"
+lifecycle = "2.8.7"
+navigation = "2.8.4"
+junit = "4.13.2"
+coil = "2.7.0"
+
+[libraries]
+compose-bom        = { group = "androidx.compose", name = "compose-bom", version.ref = "composeBom" }
+compose-ui         = { group = "androidx.compose.ui", name = "ui" }
+compose-material3  = { group = "androidx.compose.material3", name = "material3" }
+compose-preview    = { group = "androidx.compose.ui", name = "ui-tooling-preview" }
+activity-compose   = { group = "androidx.activity", name = "activity-compose", version = "1.9.3" }
+lifecycle-vm       = { group = "androidx.lifecycle", name = "lifecycle-viewmodel-compose", version.ref = "lifecycle" }
+lifecycle-runtime  = { group = "androidx.lifecycle", name = "lifecycle-runtime-compose", version.ref = "lifecycle" }
+navigation-compose = { group = "androidx.navigation", name = "navigation-compose", version.ref = "navigation" }
+retrofit           = { group = "com.squareup.retrofit2", name = "retrofit", version.ref = "retrofit" }
+retrofit-kotlinx   = { group = "com.squareup.retrofit2", name = "converter-kotlinx-serialization", version.ref = "retrofit" }
+kotlinx-serial     = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "serialization" }
+coroutines-android = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-android", version.ref = "coroutines" }
+junit              = { group = "junit", name = "junit", version.ref = "junit" }
+coil-compose       = { group = "io.coil-kt", name = "coil-compose", version.ref = "coil" }
+okhttp             = { group = "com.squareup.okhttp3", name = "okhttp", version = "4.12.0" }
+biometric          = { group = "androidx.biometric", name = "biometric", version = "1.1.0" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+kotlin-android      = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+kotlin-compose      = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+kotlin-serial       = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
