@@ -164,7 +164,7 @@ fun MainScreen(token: String, onLogout: () -> Unit) {
     else listOf("Accueil", "Événements", "Carte", "Conformité", "Profil")
 
     Column(Modifier.fillMaxSize().background(Color(0xFFF4F6FA))) {
-        Box(Modifier.weight(1f).then(if (tab == "Accueil") Modifier else Modifier.statusBarsPadding())) {
+        Box(Modifier.weight(1f).then(if (tab == "Accueil") Modifier else Modifier.padding(top = 32.dp))) {
             when (tab) {
                 "Accueil" -> AccueilTab(me, ledger, error)
                 "Événements" -> EvenementsTab(deaths)

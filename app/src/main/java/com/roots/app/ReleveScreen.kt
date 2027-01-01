@@ -108,8 +108,8 @@ fun buildReportHtml(s: SummaryResponse, assocNom: String? = null, assocIdent: St
 @Composable
 fun PrintPreview(title: String, html: String, onClose: () -> Unit) {
     var webRef by remember { mutableStateOf<WebView?>(null) }
-    Column(Modifier.fillMaxSize().background(Color.White).statusBarsPadding()) {
-        Row(Modifier.fillMaxWidth().background(Color(0xFF0A1F5C)).padding(12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
+    Column(Modifier.fillMaxSize().background(Color.White)) {
+        Row(Modifier.fillMaxWidth().background(Color(0xFF0A1F5C)).padding(top = 32.dp).padding(12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
             Text(title, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 15.sp)
             Text("Fermer", color = Color.White, fontSize = 13.sp, modifier = Modifier.clickable { onClose() })
         }
