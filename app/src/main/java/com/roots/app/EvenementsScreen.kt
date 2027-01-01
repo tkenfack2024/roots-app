@@ -14,7 +14,12 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
 import androidx.compose.material3.Text
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -40,7 +45,7 @@ private fun efmtDay(iso: String): String {
 }
 
 @Composable
-private fun EventCard(d: DeathDto) {
+private fun EventCard(d: DeathDto, onView: (() -> Unit)? = null) {
     val validated = d.status == "VALIDATED"
     Column(Modifier.fillMaxWidth().padding(vertical = 6.dp).clip(RoundedCornerShape(16.dp)).background(Color.White).padding(16.dp)) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
@@ -51,6 +56,10 @@ private fun EventCard(d: DeathDto) {
         }
         Spacer(Modifier.height(4.dp))
         Text("D\u00E9c\u00E8s le " + efmtDay(d.date_of_death), fontSize = 12.sp, color = EMuted)
+        if (onView != null) {
+            Spacer(Modifier.height(8.dp))
+            Button(onClick = onView) { Text("Voir l'avis") }
+        }
         Spacer(Modifier.height(10.dp))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             Text("Montant \u00E0 lever", fontSize = 13.sp, color = EMuted)
@@ -78,12 +87,17 @@ private fun EventCard(d: DeathDto) {
 }
 
 @Composable
-fun EvenementsTab(deaths: List<DeathDto>) {
+fun EvenementsTab(deaths: List<DeathDto>, token: String = "") {
+    var noticeDeath by remember { mutableStateOf<DeathDto?>(null) }
+    val nd = noticeDeath
+    if (nd != null) { DeathNoticeViewer(token, nd.id, onClose = { noticeDeath = null }); return }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).background(Color(0xFFF4F6FA)).padding(20.dp)) {
         Text("\u00C9v\u00E9nements", fontWeight = FontWeight.Bold, fontSize = 22.sp, color = EDeep)
         Text("Annonces de d\u00E9c\u00E8s", fontSize = 13.sp, color = EMuted)
         Spacer(Modifier.height(14.dp))
         if (deaths.isEmpty()) Text("Aucune annonce", color = EMuted)
-        deaths.forEach { EventCard(it) }
+        deaths.forEach { d ->
+            if (d.has_notice) EventCard(d) { noticeDeath = d } else EventCard(d)
+        }
     }
 }

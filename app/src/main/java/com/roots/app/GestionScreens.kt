@@ -1,4 +1,8 @@
 package com.roots.app
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.ui.platform.LocalContext
+import com.roots.app.data.DeathNoticeUpload
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 
@@ -89,6 +93,24 @@ fun GestionTab(token: String) {
     }
 
     LaunchedEffect(token) { try { reload() } catch (e: Exception) { message = e.message } }
+    var noticeFor by remember { mutableStateOf<String?>(null) }
+    var noticeView by remember { mutableStateOf<String?>(null) }
+    val gCtx = LocalContext.current
+    val noticePicker = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri ->
+        val id = noticeFor
+        if (uri != null && id != null) {
+            scope.launch {
+                try {
+                    val bytes = gCtx.contentResolver.openInputStream(uri)?.use { it.readBytes() } ?: ByteArray(0)
+                    val b64 = android.util.Base64.encodeToString(bytes, android.util.Base64.NO_WRAP)
+                    val r = Api.roots.uploadDeathNotice("Bearer $token", id, DeathNoticeUpload("avis.pdf", "application/pdf", b64))
+                    if (r.ok) { message = "Avis enregistr\u00E9"; reload() } else message = r.error
+                } catch (e: Exception) { message = e.message }
+            }
+        }
+    }
+    val nv = noticeView
+    if (nv != null) { DeathNoticeViewer(token, nv, onClose = { noticeView = null }); return }
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp)) {
         Text("Gestion", fontWeight = FontWeight.Bold, fontSize = 22.sp, color = GBlue)
@@ -227,6 +249,11 @@ fun GestionTab(token: String) {
                     Text(gDate(d.date_of_death) + " \u00B7 " + gStat(d.status), fontSize = 12.sp, color = GMuted)
                     val iba = d.iba_cents
                     if (iba != null) Text("IBA : " + geuros(iba) + " \u00D7 " + (d.active_members_count ?: 0), fontSize = 12.sp, color = GAction)
+                    Spacer(Modifier.height(6.dp))
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Button(onClick = { noticeFor = d.id; noticePicker.launch("application/pdf") }) { Text(if (d.has_notice) "Remplacer l'avis" else "Joindre l'avis") }
+                        if (d.has_notice) Button(onClick = { noticeView = d.id }) { Text("Voir l'avis") }
+                    }
                     if (d.status == "ANNOUNCED") {
                         Spacer(Modifier.height(6.dp))
                         Button(onClick = {

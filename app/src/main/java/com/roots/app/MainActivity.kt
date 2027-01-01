@@ -205,7 +205,7 @@ fun MainScreen(token: String, onLogout: () -> Unit) {
         Box(Modifier.weight(1f).then(if (tab == "Accueil") Modifier else Modifier.padding(top = 32.dp))) {
             when (tab) {
                 "Accueil" -> AccueilTab(me, ledger, error)
-                "Événements" -> EvenementsTab(deaths)
+                "Événements" -> EvenementsTab(deaths, token)
                 "Carte" -> CarteTab(me)
                 "Conformité" -> ConformiteTab(me, token, onRefresh = { reloadKey++ })
                 "Gestion" -> GestionTab(token)

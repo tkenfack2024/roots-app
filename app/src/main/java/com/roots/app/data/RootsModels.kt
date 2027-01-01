@@ -12,6 +12,7 @@ data class DeathDto(
     val active_members_count: Int? = null,
     val iba_cents: Long? = null,
     val status: String = "ANNOUNCED",
+    val has_notice: Boolean = false,
     val validated_at: String? = null,
     val my_debit_cents: Long? = null
 )

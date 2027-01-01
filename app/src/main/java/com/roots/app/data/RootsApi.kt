@@ -71,6 +71,12 @@ data class MeResponse(
 )
 
 interface RootsApi {
+    @GET("v1/roots/deaths/{id}/notice")
+    suspend fun deathNotice(@Header("Authorization") bearer: String, @Path("id") id: String): DeathNoticeResponse
+
+    @POST("v1/roots/deaths/{id}/notice")
+    suspend fun uploadDeathNotice(@Header("Authorization") bearer: String, @Path("id") id: String, @Body body: DeathNoticeUpload): OkResponse
+
     @GET("v1/roots/version")
     suspend fun appVersion(): AppVersionResponse
 
@@ -131,3 +137,9 @@ data class AppVersionResponse(
     val apkUrl: String = "",
     val error: String? = null
 )
+
+@Serializable
+data class DeathNoticeResponse(val ok: Boolean = false, val fileName: String = "", val mime: String = "", val dataBase64: String = "", val error: String? = null)
+
+@Serializable
+data class DeathNoticeUpload(val fileName: String, val mime: String, val dataBase64: String)
