@@ -109,7 +109,7 @@ fun FinancesSection(token: String) {
         Button(onClick = { val d = data; if (d != null) { previewTitle = "Compte rendu"; previewHtml = buildReportHtml(d, assoc?.nom, assoc?.identifiant, assoc?.matricule) } }, enabled = data != null, modifier = Modifier.fillMaxWidth()) { Text("Compte rendu entr\u00E9es / sorties") }
 
         Spacer(Modifier.height(14.dp))
-        Text("\\u00C9cart attendu / r\\u00E9alis\\u00E9", fontWeight = FontWeight.Bold, fontSize = 16.sp, color = FDeep)
+        Text("\u00C9cart attendu / r\u00E9alis\u00E9", fontWeight = FontWeight.Bold, fontSize = 16.sp, color = FDeep)
         Spacer(Modifier.height(6.dp))
         val soll = data?.soll
         if (soll != null) {
@@ -123,10 +123,10 @@ fun FinancesSection(token: String) {
             Spacer(Modifier.height(6.dp))
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                 Text("Attendu " + feur(soll.sollCents) + " (" + soll.activeCount + " actifs)", fontSize = 12.sp, color = FMuted)
-                Text("R\\u00E9alis\\u00E9 " + feur(soll.istCents), fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                Text("R\u00E9alis\u00E9 " + feur(soll.istCents), fontSize = 12.sp, fontWeight = FontWeight.Bold)
             }
             val sign = if (soll.deltaCents >= 0) "+" else ""
-            Text("\\u00C9cart : " + sign + feur(soll.deltaCents), fontSize = 13.sp, fontWeight = FontWeight.Bold, color = if (soll.deltaCents >= 0) FGood else FBad)
+            Text("\u00C9cart : " + sign + feur(soll.deltaCents), fontSize = 13.sp, fontWeight = FontWeight.Bold, color = if (soll.deltaCents >= 0) FGood else FBad)
         }
 
         Spacer(Modifier.height(12.dp))
@@ -138,23 +138,23 @@ fun FinancesSection(token: String) {
             scope.launch {
                 try {
                     val r = Api.roots.setSettings("Bearer $token", SettingsRequest(cents))
-                    if (r.ok) { message = "Enregistr\\u00E9"; load(month) } else message = r.error
+                    if (r.ok) { message = "Enregistr\u00E9"; load(month) } else message = r.error
                 } catch (e: Exception) { message = e.message }
             }
         }, modifier = Modifier.fillMaxWidth()) { Text("Enregistrer") }
 
         Spacer(Modifier.height(16.dp))
-        Text("\\u00C9tat de caisse g\\u00E9n\\u00E9ral", fontWeight = FontWeight.Bold, fontSize = 16.sp, color = FDeep)
+        Text("\u00C9tat de caisse g\u00E9n\u00E9ral", fontWeight = FontWeight.Bold, fontSize = 16.sp, color = FDeep)
         Spacer(Modifier.height(6.dp))
         val gen = data?.general
         Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Color.White).padding(14.dp)) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) { Text("Cotisations (total)"); Text(feur(gen?.contributedCents ?: 0L), fontWeight = FontWeight.Bold, color = FGood) }
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) { Text("D\\u00E9bits d\\u00E9c\\u00E8s (total)"); Text(fneg(gen?.debitedCents ?: 0L), fontWeight = FontWeight.Bold, color = FBad) }
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) { Text("D\u00E9bits d\u00E9c\u00E8s (total)"); Text(fneg(gen?.debitedCents ?: 0L), fontWeight = FontWeight.Bold, color = FBad) }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) { Text("Solde de caisse", fontWeight = FontWeight.Bold); Text(feur(gen?.balanceCents ?: 0L), fontWeight = FontWeight.Bold, fontSize = 16.sp) }
         }
 
         Spacer(Modifier.height(16.dp))
-        Text("\\u00C9tat de caisse par membre", fontWeight = FontWeight.Bold, fontSize = 16.sp, color = FDeep)
+        Text("\u00C9tat de caisse par membre", fontWeight = FontWeight.Bold, fontSize = 16.sp, color = FDeep)
         Spacer(Modifier.height(6.dp))
         data?.members?.forEach { m ->
             Column(Modifier.fillMaxWidth().padding(vertical = 4.dp).clip(RoundedCornerShape(12.dp)).background(Color.White).padding(12.dp)) {
@@ -166,14 +166,14 @@ fun FinancesSection(token: String) {
                 Spacer(Modifier.height(4.dp))
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                     Text("Attendu " + feur(m.sollCents), fontSize = 12.sp, color = FMuted)
-                    Text("R\\u00E9alis\\u00E9 " + feur(m.contributedMonthCents), fontSize = 12.sp)
+                    Text("R\u00E9alis\u00E9 " + feur(m.contributedMonthCents), fontSize = 12.sp)
                 }
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                    Text("\\u00C9cart", fontSize = 12.sp, color = FMuted)
+                    Text("\u00C9cart", fontSize = 12.sp, color = FMuted)
                     Text((if (m.deltaCents >= 0) "+" else "") + feur(m.deltaCents), fontSize = 12.sp, fontWeight = FontWeight.Bold, color = if (m.deltaCents >= 0) FGood else FBad)
                 }
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                    Text("\\u00C9tat de caisse", fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                    Text("\u00C9tat de caisse", fontSize = 13.sp, fontWeight = FontWeight.Bold)
                     Text(feur(m.balanceCents), fontSize = 13.sp, fontWeight = FontWeight.Bold)
                 }
             }

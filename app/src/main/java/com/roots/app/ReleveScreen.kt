@@ -92,16 +92,16 @@ fun buildReportHtml(s: SummaryResponse, assocNom: String? = null, assocIdent: St
         "<div class='kv'><span>Cotisations</span><b>" + hEur(mt?.contributionsCents ?: 0L) + "</b></div>" +
         "<div class='kv'><span>D\u00E9bits d\u00E9c\u00E8s</span><b>" + hEur(mt?.debitsCents ?: 0L) + "</b></div>" +
         "<div class='kv'><span>Net du mois</span><b>" + hEur(mt?.netCents ?: 0L) + "</b></div>" +
-        "<h2>Soll-Ist (" + (so?.activeCount ?: 0) + " membres actifs)</h2>" +
+        "<h2>Attendu / r\u00E9alis\u00E9 (" + (so?.activeCount ?: 0) + " membres actifs)</h2>" +
         "<div class='kv'><span>Attendu</span><b>" + hEur(so?.sollCents ?: 0L) + "</b></div>" +
-        "<div class='kv'><span>Ist</span><b>" + hEur(so?.istCents ?: 0L) + "</b></div>" +
+        "<div class='kv'><span>R\u00E9alis\u00E9</span><b>" + hEur(so?.istCents ?: 0L) + "</b></div>" +
         "<div class='kv'><span>\u00C9cart</span><b>" + hEur(so?.deltaCents ?: 0L) + "</b></div>" +
         "<h2>État de caisse g\u00E9n\u00E9ral</h2>" +
         "<div class='kv'><span>Cotisations (total)</span><b>" + hEur(g?.contributedCents ?: 0L) + "</b></div>" +
         "<div class='kv'><span>D\u00E9bits d\u00E9c\u00E8s (total)</span><b>" + hEur(g?.debitedCents ?: 0L) + "</b></div>" +
         "<div class='kv'><span>Solde de caisse</span><b>" + hEur(g?.balanceCents ?: 0L) + "</b></div>" +
         "<h2>Par membre</h2>" +
-        "<table><tr><th>Membre</th><th>User ID</th><th style='text-align:right'>Attendu</th><th style='text-align:right'>R\\u00E9alis\\u00E9</th><th style='text-align:right'>\u00C9cart</th><th style='text-align:right'>Caisse</th></tr>" + rows + "</table>" +
+        "<table><tr><th>Membre</th><th>User ID</th><th style='text-align:right'>Attendu</th><th style='text-align:right'>R\u00E9alis\u00E9</th><th style='text-align:right'>\u00C9cart</th><th style='text-align:right'>Caisse</th></tr>" + rows + "</table>" +
         "</body></html>"
 }
 
