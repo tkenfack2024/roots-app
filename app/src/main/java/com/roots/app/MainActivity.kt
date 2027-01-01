@@ -159,6 +159,44 @@ fun MainScreen(token: String, onLogout: () -> Unit) {
         return
     }
 
+    var updateInfo by remember { mutableStateOf<com.roots.app.data.AppVersionResponse?>(null) }
+    var updateBusy by remember { mutableStateOf(false) }
+    var updateMsg by remember { mutableStateOf<String?>(null) }
+    val updCtx = LocalContext.current
+    val uscope = rememberCoroutineScope()
+    LaunchedEffect(Unit) {
+        try {
+            val v = Api.roots.appVersion()
+            if (v.ok && v.versionCode > appVersionCode(updCtx)) updateInfo = v
+        } catch (e: Exception) { }
+    }
+    val ui = updateInfo
+    if (ui != null) {
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { if (!updateBusy) updateInfo = null },
+            title = { Text("Mise \u00E0 jour disponible") },
+            text = { Text("Version " + ui.versionName + " disponible. " + (updateMsg ?: "Voulez-vous t\u00E9l\u00E9charger et installer ?")) },
+            confirmButton = {
+                Button(onClick = {
+                    if (updateBusy) return@Button
+                    updateBusy = true
+                    updateMsg = "T\u00E9l\u00E9chargement..."
+                    uscope.launch {
+                        try {
+                            val f = downloadApk(updCtx, ui.apkUrl)
+                            updateMsg = null
+                            updateBusy = false
+                            installApk(updCtx, f)
+                        } catch (e: Exception) {
+                            updateMsg = "\u00C9chec : " + (e.message ?: "erreur")
+                            updateBusy = false
+                        }
+                    }
+                }) { Text(if (updateBusy) "Patientez..." else "T\u00E9l\u00E9charger et installer") }
+            },
+            dismissButton = { androidx.compose.material3.TextButton(onClick = { updateInfo = null }) { Text("Plus tard") } }
+        )
+    }
     val tabs = if (me?.role == "treasurer")
         listOf("Accueil", "Événements", "Carte", "Conformité", "Gestion", "Profil")
     else listOf("Accueil", "Événements", "Carte", "Conformité", "Profil")

@@ -71,6 +71,9 @@ data class MeResponse(
 )
 
 interface RootsApi {
+    @GET("v1/roots/version")
+    suspend fun appVersion(): AppVersionResponse
+
     @POST("v1/roots/auth")
     suspend fun auth(@Body body: AuthRequest): AuthResponse
 
@@ -119,3 +122,12 @@ interface RootsApi {
 
 @Serializable
 data class AssociationDto(val nom: String = "", val identifiant: String = "", val matricule: String = "", val statut: String = "", val role: String? = null)
+
+@Serializable
+data class AppVersionResponse(
+    val ok: Boolean = false,
+    val versionCode: Int = 0,
+    val versionName: String = "",
+    val apkUrl: String = "",
+    val error: String? = null
+)
