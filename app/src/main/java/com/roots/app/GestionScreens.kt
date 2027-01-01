@@ -1,4 +1,6 @@
 package com.roots.app
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -85,11 +87,11 @@ fun GestionTab(token: String) {
         Text("Gestion", fontWeight = FontWeight.Bold, fontSize = 22.sp, color = GBlue)
         Spacer(Modifier.height(10.dp))
 
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             listOf("Membres", "Nouveau", "Cotiser", "D\u00E9c\u00E8s", "Finances").forEach { s ->
                 val active = section == s
                 Box(Modifier.clip(RoundedCornerShape(50)).background(if (active) GAction else Color.White).clickable { section = s }.padding(horizontal = 12.dp, vertical = 6.dp)) {
-                    Text(s, color = if (active) Color.White else GBlue, fontSize = 12.sp, fontWeight = if (active) FontWeight.Bold else FontWeight.Normal)
+                    Text(s, color = if (active) Color.White else GBlue, fontSize = 12.sp, fontWeight = if (active) FontWeight.Bold else FontWeight.Normal, maxLines = 1, softWrap = false)
                 }
             }
         }
