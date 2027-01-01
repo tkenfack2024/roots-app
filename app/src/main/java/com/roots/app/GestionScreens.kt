@@ -65,6 +65,7 @@ fun GestionTab(token: String) {
     var selected by remember { mutableStateOf<MemberDto?>(null) }
     var message by remember { mutableStateOf<String?>(null) }
     var section by remember { mutableStateOf("Membres") }
+    var memberQuery by remember { mutableStateOf("") }
 
     var showNew by remember { mutableStateOf(false) }
     var firstName by remember { mutableStateOf("") }
@@ -107,7 +108,14 @@ fun GestionTab(token: String) {
         if (section == "Membres") {
             Text("Membres (" + members.size + ")", fontWeight = FontWeight.Bold, fontSize = 16.sp)
             Spacer(Modifier.height(6.dp))
-            members.forEach { m ->
+            OutlinedTextField(memberQuery, { memberQuery = it }, label = { Text("Rechercher (nom, pr\u00E9nom, matricule, user id)") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+            Spacer(Modifier.height(6.dp))
+            val mq = memberQuery.trim().lowercase()
+            val filtered = members.filter { m ->
+                mq.isEmpty() || (m.first_name + " " + m.last_name).lowercase().contains(mq) || m.user_id.lowercase().contains(mq) || (m.rpng_matricule ?: "").lowercase().contains(mq)
+            }
+            if (mq.isNotEmpty()) Text(filtered.size.toString() + " r\u00E9sultat(s)", fontSize = 12.sp, color = GMuted)
+            filtered.forEach { m ->
                 Row(
                     Modifier.fillMaxWidth().padding(vertical = 3.dp).clickable { selected = m; matricule = m.rpng_matricule ?: "" }
                         .clip(RoundedCornerShape(12.dp))
