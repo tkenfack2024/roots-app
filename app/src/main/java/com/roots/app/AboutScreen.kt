@@ -47,7 +47,7 @@ fun AboutScreen(onBack: () -> Unit) {
 
         Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Color.White).padding(16.dp)) {
             AboutRow("Application", "Roots")
-            AboutRow("Version", "0.1.0 (build 1)")
+            AboutRow("Version", appVersionName(androidx.compose.ui.platform.LocalContext.current) + " (build " + appVersionCode(androidx.compose.ui.platform.LocalContext.current) + ")")
             AboutRow("\u00C9diteur", "iKah")
             AboutRow("Auteur", "Ghislain Kenfack")
             AboutRow("Contact", "tkenfack@gmx.de")

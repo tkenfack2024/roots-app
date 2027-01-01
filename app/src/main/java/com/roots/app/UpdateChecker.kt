@@ -13,6 +13,12 @@ import java.io.FileOutputStream
 import java.net.HttpURLConnection
 import java.net.URL
 
+fun appVersionName(ctx: Context): String {
+    return try {
+        ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName ?: ""
+    } catch (e: Exception) { "" }
+}
+
 fun appVersionCode(ctx: Context): Int {
     return try {
         val pi = ctx.packageManager.getPackageInfo(ctx.packageName, 0)

@@ -157,7 +157,7 @@ fun ProfilTab(me: MeResponse?, token: String, onLogout: () -> Unit) {
         Spacer(Modifier.height(20.dp))
         Button(onClick = onLogout, modifier = Modifier.fillMaxWidth()) { Text("Se d\u00E9connecter") }
         Spacer(Modifier.height(10.dp))
-        Text("Roots 0.1.0 \u00B7 by iKah", color = PMuted, fontSize = 11.sp)
+        Text("Roots " + appVersionName(androidx.compose.ui.platform.LocalContext.current) + " \u00B7 by iKah", color = PMuted, fontSize = 11.sp)
         Spacer(Modifier.height(6.dp))
         Text("\u00C0 propos", color = PAction, fontSize = 13.sp, fontWeight = FontWeight.Bold, modifier = Modifier.clickable { showAbout = true })
         Spacer(Modifier.height(20.dp))
