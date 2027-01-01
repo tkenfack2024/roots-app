@@ -51,6 +51,12 @@ private val GBad = Color(0xFFB3261E)
 private fun geuros(cents: Long): String =
     String.format(java.util.Locale.GERMANY, "%.2f", cents / 100.0) + " \u20AC"
 
+private fun gDate(iso: String): String {
+    val d = iso.take(10)
+    return if (d.length >= 10) d.substring(8, 10) + "." + d.substring(5, 7) + "." + d.substring(0, 4) else d
+}
+private fun gStat(s: String): String = when (s) { "VALIDATED" -> "Valid\u00E9"; "ANNOUNCED" -> "Annonc\u00E9"; else -> s }
+
 @Composable
 fun GestionTab(token: String) {
     val scope = rememberCoroutineScope()
@@ -128,7 +134,7 @@ fun GestionTab(token: String) {
                         scope.launch {
                             try {
                                 val r = Api.roots.setMatricule("Bearer $token", sel.id, MatriculeRequest(matricule.trim()))
-                                if (r.ok) { message = "Matricule enregistre"; reload() } else message = r.error
+                                if (r.ok) { message = "Matricule enregistr\u00E9"; reload() } else message = r.error
                             } catch (e: Exception) { message = e.message }
                         }
                     }, modifier = Modifier.fillMaxWidth()) { Text("Enregistrer le matricule") }
@@ -161,7 +167,7 @@ fun GestionTab(token: String) {
 
         if (section == "Cotiser") {
             val sel = selected
-            Text(sel?.let { it.first_name + " " + it.last_name + " (" + it.user_id + ")" } ?: "S\u00E9lectionne un membre dans l'onglet Membres", fontSize = 13.sp, color = if (sel == null) GBad else GAction, fontWeight = FontWeight.Bold)
+            Text(sel?.let { it.first_name + " " + it.last_name + " (" + it.user_id + ")" } ?: "S\u00E9lectionne un membre dans l'onglet Membres", fontSize = 13.sp, color = if (sel == null) GMuted else GAction, fontWeight = FontWeight.Bold)
             Spacer(Modifier.height(8.dp))
             OutlinedTextField(amount, { amount = it.filter { c -> c.isDigit() || c == ',' || c == '.' } }, label = { Text("Montant (\u20AC)") }, modifier = Modifier.fillMaxWidth())
             Spacer(Modifier.height(6.dp))
@@ -181,7 +187,7 @@ fun GestionTab(token: String) {
                 scope.launch {
                     try {
                         val r = Api.roots.addContribution("Bearer $token", ContributionRequest(m.id, cents, method, null, reference.ifBlank { null }))
-                        if (r.ok) { message = "Cotisation enregistree"; amount = ""; reference = ""; reload() } else message = r.error
+                        if (r.ok) { message = "Cotisation enregistr\u00E9e"; amount = ""; reference = ""; reload() } else message = r.error
                     } catch (e: Exception) { message = e.message }
                 }
             }, modifier = Modifier.fillMaxWidth()) { Text("Encaisser") }
@@ -200,7 +206,7 @@ fun GestionTab(token: String) {
                 scope.launch {
                     try {
                         val r = Api.roots.createDeath("Bearer $token", NewDeathRequest(deathName.trim(), deathDate.trim(), cents))
-                        if (r.ok) { message = "Deces annonce"; deathName = ""; deathDate = ""; deathAmount = ""; reload() } else message = r.error
+                        if (r.ok) { message = "D\u00E9c\u00E8s annonc\u00E9"; deathName = ""; deathDate = ""; deathAmount = ""; reload() } else message = r.error
                     } catch (e: Exception) { message = e.message }
                 }
             }, modifier = Modifier.fillMaxWidth()) { Text("Annoncer") }
@@ -210,7 +216,7 @@ fun GestionTab(token: String) {
             deaths.forEach { d ->
                 Column(Modifier.fillMaxWidth().padding(vertical = 4.dp).clip(RoundedCornerShape(12.dp)).background(Color.White).padding(12.dp)) {
                     Text(d.deceased_name, fontWeight = FontWeight.Bold)
-                    Text(d.date_of_death.take(10) + " \u00B7 " + d.status, fontSize = 12.sp, color = GMuted)
+                    Text(gDate(d.date_of_death) + " \u00B7 " + gStat(d.status), fontSize = 12.sp, color = GMuted)
                     val iba = d.iba_cents
                     if (iba != null) Text("IBA : " + geuros(iba) + " \u00D7 " + (d.active_members_count ?: 0), fontSize = 12.sp, color = GAction)
                     if (d.status == "ANNOUNCED") {
@@ -219,7 +225,7 @@ fun GestionTab(token: String) {
                             scope.launch {
                                 try {
                                     val r = Api.roots.validateDeath("Bearer $token", d.id)
-                                    if (r.ok) { message = "Valide : " + (r.activeMembers ?: 0) + " membres, IBA " + geuros(r.ibaCents ?: 0L); reload() } else message = r.error
+                                    if (r.ok) { message = "Valid\u00E9 : " + (r.activeMembers ?: 0) + " membres, IBA " + geuros(r.ibaCents ?: 0L); reload() } else message = r.error
                                 } catch (e: Exception) { message = e.message }
                             }
                         }) { Text("Valider (r\u00E9partir l'IBA)") }
