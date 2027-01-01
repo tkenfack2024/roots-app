@@ -106,6 +106,10 @@ fun ProfilTab(me: MeResponse?, token: String, onLogout: () -> Unit) {
             PRow("Email", me?.email ?: "-")
             PRow("Naissance", fmtDateTz(me?.birthDate))
             PRow("Matricule RPNG", me?.rpngMatricule ?: "-")
+            PRow("Groupe", me?.association?.nom ?: "-")
+            PRow("Identifiant groupe", me?.association?.identifiant ?: "-")
+            PRow("Matricule groupe", me?.association?.matricule ?: "-")
+            if (!me?.association?.role.isNullOrBlank()) PRow("R\u00F4le groupe", me?.association?.role ?: "-")
             PRow("Membre depuis", fmtDateTz(me?.createdAt))
         }
 

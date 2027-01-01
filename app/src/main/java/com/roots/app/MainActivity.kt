@@ -1,4 +1,5 @@
 package com.roots.app
+import androidx.compose.foundation.layout.statusBarsPadding
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -56,6 +57,7 @@ import com.roots.app.data.MemberDto
 import com.roots.app.data.NewMemberRequest
 import com.roots.app.data.NewMemberResponse
 import com.roots.app.data.Session
+import com.roots.app.data.UpdateMeRequest
 import kotlinx.coroutines.launch
 
 private val DeepBlue = Color(0xFF0A1F5C)
@@ -151,12 +153,18 @@ fun MainScreen(token: String, onLogout: () -> Unit) {
         } catch (e: Exception) { error = e.message ?: "erreur reseau" }
     }
 
+    val curMe = me
+    if (curMe != null && (curMe.phone.isNullOrBlank() || curMe.birthDate.isNullOrBlank())) {
+        CompleteProfileScreen(token = token, me = curMe, onSaved = { reloadKey++ })
+        return
+    }
+
     val tabs = if (me?.role == "treasurer")
         listOf("Accueil", "Événements", "Carte", "Conformité", "Gestion", "Profil")
     else listOf("Accueil", "Événements", "Carte", "Conformité", "Profil")
 
     Column(Modifier.fillMaxSize().background(Color(0xFFF4F6FA))) {
-        Box(Modifier.weight(1f)) {
+        Box(Modifier.weight(1f).then(if (tab == "Accueil") Modifier else Modifier.statusBarsPadding())) {
             when (tab) {
                 "Accueil" -> AccueilTab(me, ledger, error)
                 "Événements" -> EvenementsTab(deaths)
@@ -182,3 +190,42 @@ fun BottomBar(current: String, tabs: List<String>, onSelect: (String) -> Unit) {
     }
 }
 
+
+@Composable
+fun CompleteProfileScreen(token: String, me: MeResponse, onSaved: () -> Unit) {
+    var phone by remember { mutableStateOf(me.phone ?: "") }
+    var birthDate by remember { mutableStateOf("") }
+    var message by remember { mutableStateOf<String?>(null) }
+    var loading by remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
+    Column(
+        modifier = Modifier.fillMaxSize().background(Color(0xFFF4F6FA)).padding(24.dp),
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Text("Compléter mon profil", color = DeepBlue, fontSize = 24.sp, fontWeight = FontWeight.Bold)
+        Spacer(Modifier.height(6.dp))
+        Text("Téléphone et date de naissance sont obligatoires", color = Muted, fontSize = 13.sp)
+        Spacer(Modifier.height(20.dp))
+        OutlinedTextField(value = phone, onValueChange = { phone = it }, label = { Text("Téléphone (ex. +237678123456)") }, singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone), modifier = Modifier.fillMaxWidth())
+        Spacer(Modifier.height(10.dp))
+        OutlinedTextField(value = birthDate, onValueChange = { birthDate = it }, label = { Text("Naissance (AAAA-MM-JJ)") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+        if (message != null) { Spacer(Modifier.height(8.dp)); Text(message!!, color = Bad, fontSize = 13.sp) }
+        Spacer(Modifier.height(16.dp))
+        Button(onClick = {
+            if (loading) return@Button
+            val ph = phone.trim()
+            val bd = birthDate.trim()
+            if (!Regex("^\\+[1-9]\\d{7,14}$").matches(ph)) { message = "Téléphone invalide (ex. +237678123456)"; return@Button }
+            if (!Regex("^\\d{4}-\\d{2}-\\d{2}$").matches(bd)) { message = "Date invalide (AAAA-MM-JJ)"; return@Button }
+            loading = true
+            scope.launch {
+                try {
+                    val r = Api.roots.updateMe("Bearer $token", UpdateMeRequest(phone = ph, birthDate = bd))
+                    if (r.ok) onSaved() else message = r.error
+                } catch (e: Exception) { message = e.message ?: "erreur reseau" }
+                loading = false
+            }
+        }, enabled = !loading, modifier = Modifier.fillMaxWidth()) { Text(if (loading) "Enregistrement..." else "Valider") }
+    }
+}

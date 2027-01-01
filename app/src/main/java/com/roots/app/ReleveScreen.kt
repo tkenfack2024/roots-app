@@ -1,4 +1,5 @@
 package com.roots.app
+import androidx.compose.foundation.layout.statusBarsPadding
 
 import android.content.Context
 import android.print.PrintAttributes
@@ -43,7 +44,7 @@ private fun hEsc(s: String?): String =
 private fun hToday(): String =
     java.time.LocalDate.now().format(java.time.format.DateTimeFormatter.ofPattern("dd.MM.yyyy"))
 
-fun buildStatementHtml(name: String, userId: String, entries: List<LedgerEntry>): String {
+fun buildStatementHtml(name: String, userId: String, entries: List<LedgerEntry>, assocNom: String? = null, assocIdent: String? = null, assocMat: String? = null): String {
     val rows = entries.joinToString("") { e ->
         val c = if (e.amountCents >= 0) "#1B7F3B" else "#B3261E"
         val s = if (e.amountCents >= 0) "+" else ""
@@ -60,13 +61,14 @@ fun buildStatementHtml(name: String, userId: String, entries: List<LedgerEntry>)
         "</style></head><body>" +
         "<h1>Roots \u2014 Relev\u00E9 de compte</h1>" +
         "<div>" + hEsc(name) + " &middot; <b>" + hEsc(userId) + "</b></div>" +
+        (if (!assocNom.isNullOrBlank()) "<div style='font-size:13px;margin-top:4px'><b>" + hEsc(assocNom) + "</b>" + (if (!assocIdent.isNullOrBlank()) " &middot; " + hEsc(assocIdent) else "") + (if (!assocMat.isNullOrBlank()) " &middot; " + hEsc(assocMat) else "") + "</div>" else "") +
         "<div style='color:#666;font-size:12px'>Edit\u00E9 le " + hToday() + "</div>" +
         "<table><tr><th>Date</th><th>Libell\u00E9</th><th style='text-align:right'>Montant</th><th style='text-align:right'>Solde</th></tr>" + rows + "</table>" +
         "<div class='big'>Solde : " + hEur(balance) + "</div>" +
         "</body></html>"
 }
 
-fun buildReportHtml(s: SummaryResponse): String {
+fun buildReportHtml(s: SummaryResponse, assocNom: String? = null, assocIdent: String? = null, assocMat: String? = null): String {
     val mt = s.monthTotals
     val g = s.general
     val so = s.soll
@@ -84,6 +86,7 @@ fun buildReportHtml(s: SummaryResponse): String {
         ".kv{display:flex;justify-content:space-between;font-size:14px;padding:4px 0;}" +
         "</style></head><body>" +
         "<h1>Roots \u2014 Compte rendu</h1>" +
+        (if (!assocNom.isNullOrBlank()) "<div style='font-size:13px;margin-top:4px'><b>" + hEsc(assocNom) + "</b>" + (if (!assocIdent.isNullOrBlank()) " &middot; " + hEsc(assocIdent) else "") + (if (!assocMat.isNullOrBlank()) " &middot; " + hEsc(assocMat) else "") + "</div>" else "") +
         "<div style='color:#666;font-size:12px'>Mois : " + hEsc(s.month) + " \u00B7 \u00E9dit\u00E9 le " + hToday() + "</div>" +
         "<h2>Entr\u00E9es / sorties du mois</h2>" +
         "<div class='kv'><span>Cotisations</span><b>" + hEur(mt?.contributionsCents ?: 0L) + "</b></div>" +
@@ -105,7 +108,7 @@ fun buildReportHtml(s: SummaryResponse): String {
 @Composable
 fun PrintPreview(title: String, html: String, onClose: () -> Unit) {
     var webRef by remember { mutableStateOf<WebView?>(null) }
-    Column(Modifier.fillMaxSize().background(Color.White)) {
+    Column(Modifier.fillMaxSize().background(Color.White).statusBarsPadding()) {
         Row(Modifier.fillMaxWidth().background(Color(0xFF0A1F5C)).padding(12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
             Text(title, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 15.sp)
             Text("Fermer", color = Color.White, fontSize = 13.sp, modifier = Modifier.clickable { onClose() })

@@ -83,6 +83,8 @@ fun ConformiteTab(me: MeResponse?, token: String, onRefresh: () -> Unit) {
     var email by remember(me?.email) { mutableStateOf(me?.email ?: "") }
     var city by remember(me?.city) { mutableStateOf(me?.city ?: "") }
     var address by remember(me?.address) { mutableStateOf(me?.address ?: "") }
+    var phone by remember(me?.phone) { mutableStateOf(me?.phone ?: "") }
+    var birthDate by remember(me?.birthDate) { mutableStateOf(me?.birthDate ?: "") }
     var idDocPath by remember(me?.idDocPath) { mutableStateOf(me?.idDocPath ?: "") }
     var cameroonLink by remember(me?.cameroonLink) { mutableStateOf(me?.cameroonLink ?: "self") }
     var isVisitor by remember(me?.isVisitor) { mutableStateOf(me?.isVisitor ?: false) }
@@ -120,6 +122,10 @@ fun ConformiteTab(me: MeResponse?, token: String, onRefresh: () -> Unit) {
             Spacer(Modifier.height(12.dp))
             OutlinedTextField(email, { email = it }, label = { Text("Email") }, singleLine = true, modifier = Modifier.fillMaxWidth())
             Spacer(Modifier.height(6.dp))
+            OutlinedTextField(phone, { phone = it }, label = { Text("Téléphone (ex. +237678123456)") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+            Spacer(Modifier.height(6.dp))
+            OutlinedTextField(birthDate, { birthDate = it }, label = { Text("Naissance (AAAA-MM-JJ)") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+            Spacer(Modifier.height(6.dp))
             OutlinedTextField(city, { city = it }, label = { Text("Ville") }, singleLine = true, modifier = Modifier.fillMaxWidth())
             Spacer(Modifier.height(6.dp))
             OutlinedTextField(address, { address = it }, label = { Text("Adresse") }, singleLine = true, modifier = Modifier.fillMaxWidth())
@@ -140,10 +146,14 @@ fun ConformiteTab(me: MeResponse?, token: String, onRefresh: () -> Unit) {
             Button(onClick = {
                 scope.launch {
                     try {
+                        if (!Regex("^\\+[1-9]\\d{7,14}$").matches(phone.trim())) { message = "Téléphone invalide (ex. +237678123456)"; return@launch }
+                        if (!Regex("^\\d{4}-\\d{2}-\\d{2}$").matches(birthDate.trim())) { message = "Date invalide (AAAA-MM-JJ)"; return@launch }
                         val r = Api.roots.updateMe("Bearer $token", UpdateMeRequest(
                             email = email.ifBlank { null },
                             city = city.ifBlank { null },
                             address = address.ifBlank { null },
+                            phone = phone.trim().ifBlank { null },
+                            birthDate = birthDate.trim().ifBlank { null },
                             cameroonLink = cameroonLink,
                             isVisitor = isVisitor,
                             idDocPath = idDocPath.ifBlank { null }

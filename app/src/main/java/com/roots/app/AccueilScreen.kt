@@ -80,7 +80,7 @@ fun AccueilTab(me: MeResponse?, ledger: List<LedgerEntry>, error: String?) {
     val debited = me?.balance?.debited_cents ?: 0L
     var showReleve by remember { mutableStateOf(false) }
     if (showReleve) {
-        PrintPreview("Mon relev\u00E9 de compte", buildStatementHtml(me?.displayName ?: "", me?.userId ?: "", ledger), { showReleve = false })
+        PrintPreview("Mon relev\u00E9 de compte", buildStatementHtml(me?.displayName ?: "", me?.userId ?: "", ledger, me?.association?.nom, me?.association?.identifiant, me?.association?.matricule), { showReleve = false })
         return
     }
 

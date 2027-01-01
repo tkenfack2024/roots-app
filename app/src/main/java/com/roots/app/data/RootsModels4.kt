@@ -11,5 +11,7 @@ data class UpdateMeRequest(
     val cameroonLink: String? = null,
     val isVisitor: Boolean? = null,
     val idDocPath: String? = null,
+    val phone: String? = null,
+    val birthDate: String? = null,
     val acceptAgreement: Boolean? = null
 )

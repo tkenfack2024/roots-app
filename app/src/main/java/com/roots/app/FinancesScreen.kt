@@ -61,11 +61,13 @@ fun FinancesSection(token: String) {
     var keyText by remember { mutableStateOf("") }
     var previewTitle by remember { mutableStateOf<String?>(null) }
     var previewHtml by remember { mutableStateOf<String?>(null) }
+    var assoc by remember { mutableStateOf<com.roots.app.data.AssociationDto?>(null) }
 
     suspend fun load(m: String) {
         try {
             val r = Api.roots.summary("Bearer $token", m)
             data = r
+            assoc = runCatching { Api.roots.me("Bearer $token").association }.getOrNull()
             keyText = String.format(java.util.Locale.GERMANY, "%.2f", r.contributionKeyCents / 100.0)
         } catch (e: Exception) { message = e.message }
     }
@@ -102,7 +104,7 @@ fun FinancesSection(token: String) {
         Text(feur(data?.monthTotals?.contributionsCents ?: 0L), fontWeight = FontWeight.Bold, fontSize = 28.sp, color = Color(0xFF111111))
 
         Spacer(Modifier.height(10.dp))
-        Button(onClick = { val d = data; if (d != null) { previewTitle = "Compte rendu"; previewHtml = buildReportHtml(d) } }, enabled = data != null, modifier = Modifier.fillMaxWidth()) { Text("Compte rendu entr\u00E9es / sorties") }
+        Button(onClick = { val d = data; if (d != null) { previewTitle = "Compte rendu"; previewHtml = buildReportHtml(d, assoc?.nom, assoc?.identifiant, assoc?.matricule) } }, enabled = data != null, modifier = Modifier.fillMaxWidth()) { Text("Compte rendu entr\u00E9es / sorties") }
 
         Spacer(Modifier.height(14.dp))
         Text("Soll-Ist Abgleich", fontWeight = FontWeight.Bold, fontSize = 16.sp, color = FDeep)

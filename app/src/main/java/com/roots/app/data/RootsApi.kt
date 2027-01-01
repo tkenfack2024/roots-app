@@ -66,6 +66,7 @@ data class MeResponse(
     val createdAt: String? = null,
     val balance: BalanceDto? = null,
     val conformity: ConformityDto? = null,
+    val association: AssociationDto? = null,
     val error: String? = null
 )
 
@@ -115,3 +116,6 @@ interface RootsApi {
     @GET("v1/roots/members/{id}/ledger")
     suspend fun memberLedger(@Header("Authorization") bearer: String, @Path("id") id: String): LedgerResponse
 }
+
+@Serializable
+data class AssociationDto(val nom: String = "", val identifiant: String = "", val matricule: String = "", val statut: String = "", val role: String? = null)
