@@ -10,7 +10,7 @@ object Api {
 
     val roots: RootsApi by lazy {
         Retrofit.Builder()
-            .baseUrl("http://127.0.0.1:3000/")
+            .baseUrl("https://roots-server-48cz.onrender.com/")
             .addConverterFactory(json.asConverterFactory("application/json".toMediaType()))
             .build()
             .create(RootsApi::class.java)
