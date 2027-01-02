@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+  <defs>
+    <linearGradient id="g" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#0A2FA6"/>
+      <stop offset="1" stop-color="#1B3A8C"/>
+    </linearGradient>
+  </defs>
+  <path d="M120 330 A80 80 0 0 1 280 330" fill="#9FD0FF" opacity="0.45"/>
+  <path d="M50 332 Q200 292 350 332" stroke="#0A1F5C" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <path d="M200 388 C148 356 258 306 200 252 C182 232 205 205 232 186" stroke="url(#g)" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <ellipse cx="248" cy="166" rx="14" ry="30" fill="#1B3A8C" transform="rotate(48 248 166)"/>
+  <circle cx="322" cy="120" r="5" fill="#9FD0FF"/>
+  <text x="200" y="452" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="30" letter-spacing="12" fill="#0A1F5C">ROOTS</text>
+</svg>

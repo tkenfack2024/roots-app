@@ -105,6 +105,8 @@ fun LoginScreen(onLoggedIn: (String) -> Unit) {
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
+        androidx.compose.foundation.Image(painter = androidx.compose.ui.res.painterResource(R.drawable.roots_logo), contentDescription = "Roots", modifier = Modifier.size(140.dp))
+        Spacer(Modifier.height(6.dp))
         Text("Roots", color = DeepBlue, fontSize = 38.sp, fontWeight = FontWeight.Bold)
         Spacer(Modifier.height(6.dp))
         Text("Assurance rapatriement", color = Muted, fontSize = 14.sp)
